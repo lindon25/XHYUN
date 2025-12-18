@@ -1,0 +1,104 @@
+<!-- templates/outbound.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h3>物料出库</h3>
+
+    <!-- 返回按钮 -->
+    <div class="mb-3">
+        <a href="{{ url_for('index') }}" class="btn btn-sm btn-outline-secondary">&larr; 返回首页</a>
+    </div>
+
+    <!-- 出库表单（保持原逻辑：下拉选择已有物料） -->
+    <div class="card mb-4">
+        <div class="card-header bg-warning text-dark">
+            <strong>新增出库</strong>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                <div class="row g-3">
+                    <!-- 出库日期 -->
+                    <div class="col-md-3">
+                        <label class="form-label">出库日期 *</label>
+                        <input type="datetime-local" name="timestamp" class="form-control" value="{{ now }}" required>
+                    </div>
+
+                    <!-- 物料选择 -->
+                    <div class="col-md-5">
+                        <label class="form-label">选择物料 *</label>
+                        <select name="material_id" class="form-select" required>
+                            <option value="">-- 请选择物料 --</option>
+                            {% for mat in materials %}
+                            <option value="{{ mat.id }}">
+                                {{ mat.code }} - {{ mat.name }} (库存: {{ mat.current_stock.quantity }} {{ mat.unit }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- 出库数量 -->
+                    <div class="col-md-2">
+                        <label class="form-label">出库数量 *</label>
+                        <input type="number" name="quantity" class="form-control" min="1" required>
+                    </div>
+
+                    <!-- 提交按钮 -->
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-warning w-100">确认出库</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 出库明细 -->
+    <div class="card">
+        <div class="card-header bg-light">
+            <strong>出库明细（最近100条）</strong>
+        </div>
+        <div class="card-body p-0">
+            <div style="overflow-x: auto;">
+                <table class="table table-hover table-bordered mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>出库日期</th>
+                            <th>物料编码</th>
+                            <th>类型</th>
+                            <th>品名</th>
+                            <th>粘性</th>
+                            <th>厚度 (μm)</th>
+                            <th>宽度 (mm)</th>
+                            <th>长度 (m)</th>
+                            <th>单位</th>
+                            <th>出库数量</th>
+                            <th>库位</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rec in outbound_records %}
+                        <tr>
+                            <td>{{ rec.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td>{{ rec.material.code }}</td>
+                            <td>{{ rec.material.type or '—' }}</td>
+                            <td>{{ rec.material.name }}</td>
+                            <td>{{ "%.2f"|format(rec.material.adhesion) if rec.material.adhesion is not none else '—' }}</td>
+                            <td>{{ "%.2f"|format(rec.material.thickness) if rec.material.thickness is not none else '—' }}</td>
+                            <td>{{ "%.1f"|format(rec.material.width) if rec.material.width is not none else '—' }}</td>
+                            <td>{{ "%.2f"|format(rec.material.length) if rec.material.length is not none else '—' }}</td>
+                            <td>{{ rec.material.unit }}</td>
+                            <td>{{ rec.quantity }}</td>
+                            <td>{{ rec.material.location or '—' }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="11" class="text-center text-muted">暂无出库记录</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

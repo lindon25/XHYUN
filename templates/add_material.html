@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <h3>新增物料</h3>
+
+    <form method="post" class="mt-4">
+        <!-- 物料编码 -->
+        <div class="mb-3">
+            <label for="code" class="form-label">物料编码</label>
+            <input id="code" name="code" placeholder="请输入物料编码" required class="form-control">
+        </div>
+
+        <!-- 品名 -->
+        <div class="mb-3">
+            <label for="name" class="form-label">品名</label>
+            <input id="name" name="name" placeholder="请输入品名" required class="form-control">
+        </div>
+
+        <!-- 类型 -->
+        <div class="mb-3">
+            <label for="type" class="form-label">类型（如：原料, 成品, 半成品）</label>
+            <input id="type" name="type" placeholder="请输入类型" class="form-control">
+        </div>
+
+        <!-- 尺寸信息 -->
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label for="thickness" class="form-label">厚度 (μm)</label>
+                <input id="thickness" name="thickness" type="number" step="0.1" min="0"
+                       placeholder="例如：12.5" class="form-control">
+            </div>
+            <div class="col-md-4">
+                <label for="width" class="form-label">宽度 (mm)</label>
+                <input id="width" name="width" type="number" step="0.1" min="0"
+                       placeholder="例如：500" class="form-control">
+            </div>
+            <div class="col-md-4">
+                <label for="length" class="form-label">长度 (m)</label>
+                <input id="length" name="length" type="number" step="0.01" min="0"
+                       placeholder="例如：100.5" class="form-control">
+            </div>
+        </div>
+
+        <!-- 单位 -->
+        <div class="mb-3">
+            <label for="unit" class="form-label">单位</label>
+            <input id="unit" name="unit" placeholder="例如：卷、件、kg" value="件" class="form-control">
+        </div>
+
+        <!-- 库位 -->
+        <div class="mb-3">
+            <label for="location" class="form-label">库位</label>
+            <input id="location" name="location" placeholder="例如：A-01、原料区-货架2" class="form-control">
+        </div>
+
+        <!-- 安全库存 -->
+        <div class="mb-3">
+            <label for="safe_stock" class="form-label">安全库存</label>
+            <input id="safe_stock" name="safe_stock" type="number" placeholder="默认为 0" value="0"
+                   min="0" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-primary">提交</button>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">取消</a>
+    </form>
+</div>
+{% endblock %}
